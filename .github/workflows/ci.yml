@@ -37,7 +37,13 @@ jobs:
       - name: Check
         run: cargo check --locked --target ${{ matrix.target }}
       - name: Test
-        run: cargo test --locked --target ${{ matrix.target }}
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = macos-arm64 ] && [ "$(uname -m)" = x86_64 ]; then
+            cargo test --locked --target x86_64-apple-darwin
+          else
+            cargo test --locked --target ${{ matrix.target }}
+          fi
       - name: Build
         run: cargo build --locked --release --target ${{ matrix.target }}
       - name: Smoke test
