@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RustBrow - browser Windows ringan</title>
+<meta name="description" content="Browser ringan untuk Windows, ditulis dengan Rust dan WebView2.">
+<style>
+  :root { color-scheme: light dark; --bg:#f7f5f2; --surface:#fff; --text:#1c1e23; --muted:#555b66; --line:#dcd8d2; --accent:#b5521f; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#181a1f; --surface:#21242b; --text:#edebe6; --muted:#a8aeba; --line:#323742; --accent:#e07a47; --on:#181a1f; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:72px 24px; }
+  h1 { font-size:44px; line-height:1.15; }
+  h2 { font-size:18px; margin:48px 0 12px; }
+  p { color:var(--muted); margin-top:12px; }
+  .btn { display:inline-block; margin-top:28px; padding:12px 22px; border-radius:8px; background:var(--accent); color:var(--on); font-weight:600; text-decoration:none; }
+  .btn:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  ul, ol { list-style-position:inside; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:16px 20px; }
+  li { padding:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RustBrow</h1>
+  <p>Browser ringan untuk Windows 10 dan 11, ditulis dengan Rust dan memakai WebView2 bawaan Windows.</p>
+  <a class="btn" href="RustBrow.zip" download>Unduh untuk Windows (64-bit)</a>
+
+  <h2>Fitur</h2>
+  <ul>
+    <li>Banyak tab dengan favicon asli situs</li>
+    <li>Address bar sekaligus pencarian DuckDuckGo</li>
+    <li>Bookmark dan riwayat tersimpan lokal</li>
+    <li>Tanpa akun dan tanpa cloud</li>
+  </ul>
+
+  <h2>Cara memasang</h2>
+  <ol>
+    <li>Ekstrak <b>RustBrow.zip</b>.</li>
+    <li>Jalankan <b>rustbrow.exe</b>. Biarkan <b>WebView2Loader.dll</b> di folder yang sama.</li>
+    <li>Jika SmartScreen muncul (aplikasi belum ditandatangani), pilih More info lalu Run anyway.</li>
+  </ol>
+  <p>Membutuhkan Microsoft Edge WebView2 Runtime, yang umumnya sudah terpasang di Windows 10 dan 11.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+target/
+dist/
+.vercel/
+web/*.zip
+android/.gradle/
+android/**/build/
+android/app/src/main/jniLibs/
