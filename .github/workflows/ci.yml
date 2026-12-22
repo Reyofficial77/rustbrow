@@ -19,7 +19,7 @@ jobs:
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             platform: linux-x64
-          - os: macos-15
+          - os: macos-15-intel
             target: aarch64-apple-darwin
             platform: macos-arm64
           - os: macos-15-intel
@@ -45,7 +45,11 @@ jobs:
         run: |
           exe="target/${{ matrix.target }}/release/rustbrow"
           if [ "${{ runner.os }}" = Windows ]; then exe="$exe.exe"; fi
-          "$exe" --version
+          if [ "${{ matrix.platform }}" = macos-arm64 ] && [ "$(uname -m)" = x86_64 ]; then
+            file "$exe" | grep -q arm64
+          else
+            "$exe" --version
+          fi
       - name: Package Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -128,4 +132,9 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" artifacts/* --title "RustBrow $GITHUB_REF_NAME" --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" artifacts/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" artifacts/* --title "RustBrow $GITHUB_REF_NAME" --generate-notes
+          fi
